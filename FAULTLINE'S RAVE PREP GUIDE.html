@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rave Festival Prep Guide</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: rgba(10, 10, 10, 0.96);
+      --panel-2: rgba(14, 14, 14, 0.98);
+      --soft: rgba(9, 9, 9, 0.96);
+      --text: #f4f4f4;
+      --muted: #a8a8a8;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --accent: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,0.42);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.04), transparent 20%),
+        linear-gradient(180deg, #040404 0%, #070707 45%, #040404 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+
+    .page {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    .header {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(5,5,5,0.99) 100%);
+      padding: 28px 24px 24px;
+      border-radius: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .header::before,
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: auto -5% 18% -5%;
+      height: 140px;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' fill='none'%3E%3Cpath d='M0 88C94 102 165 110 256 104C352 97 412 44 509 46C623 48 676 113 778 113C893 113 963 66 1200 78' stroke='white' stroke-opacity='.78' stroke-width='2.2'/%3E%3Cpath d='M0 102C92 114 173 118 275 113C392 108 456 52 552 58C657 64 700 120 805 122C932 124 1042 88 1200 96' stroke='white' stroke-opacity='.55' stroke-width='1.9'/%3E%3Cpath d='M0 118C85 126 166 130 270 126C397 120 474 74 571 78C681 82 736 134 840 136C944 137 1034 120 1200 118' stroke='white' stroke-opacity='.4' stroke-width='1.7'/%3E%3C/svg%3E");
+      filter: blur(0.2px);
+    }
+
+    .header::after {
+      inset: auto -4% 6% -4%;
+      height: 126px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 150' fill='none'%3E%3Cpath d='M0 102C85 66 157 54 266 70C374 85 465 130 573 115C679 101 742 45 856 53C973 61 1088 96 1200 92' stroke='white' stroke-opacity='.52' stroke-width='1.9'/%3E%3Cpath d='M0 118C83 80 172 66 286 84C379 99 464 142 578 130C692 118 770 60 876 67C980 74 1081 114 1200 110' stroke='white' stroke-opacity='.34' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .subtext {
+      margin-top: 14px;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 0.98rem;
+    }
+
+    .section {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(12,12,12,0.97) 0%, rgba(7,7,7,0.99) 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      background: linear-gradient(180deg, rgba(16,16,16,0.98) 0%, rgba(11,11,11,0.98) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-body {
+      padding: 18px;
+    }
+
+    .disclaimer {
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--accent);
+      padding: 14px 14px 14px 16px;
+      background: rgba(255,255,255,0.02);
+      color: var(--muted);
+      font-size: 0.96rem;
+      border-radius: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line-soft);
+      background: linear-gradient(180deg, rgba(13,13,13,0.98) 0%, rgba(8,8,8,0.98) 100%);
+      border-radius: 16px;
+      padding: 14px;
+      break-inside: avoid;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 22px;
+      background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.03) 100%);
+      pointer-events: none;
+    }
+
+    .card h3 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1rem;
+      color: #e8e8e8;
+    }
+
+    li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .tip {
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 14px 15px;
+      background: linear-gradient(180deg, rgba(13,13,13,0.96) 0%, rgba(8,8,8,0.98) 100%);
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px 12px 56px; }
+      .grid { grid-template-columns: 1fr; }
+      .section-body { padding: 14px; }
+      .header { padding: 20px 16px 18px; border-radius: 18px; }
+      .header::before { inset: auto -10% 24% -10%; height: 108px; }
+      .header::after { inset: auto -8% 10% -8%; height: 92px; }
+      .section { border-radius: 16px; }
+      .card, .tip { border-radius: 14px; }
+      h1 { letter-spacing: 0.1em; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+
+      .header,
+      .section,
+      .card,
+      .tip,
+      .disclaimer {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #cfcfcf !important;
+        box-shadow: none !important;
+      }
+
+      .header::before,
+      .header::after,
+      .card::after {
+        display: none !important;
+      }
+
+      .section-head {
+        background: #f5f5f5 !important;
+        border-color: #cfcfcf !important;
+      }
+
+      .subtext,
+      .disclaimer,
+      .footer-note,
+      .eyebrow,
+      .tip strong,
+      .card h3,
+      li::before {
+        color: #444444 !important;
+      }
+
+      .section,
+      .card,
+      .tip,
+      .header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="header-content">
+        <div class="eyebrow">Faultline / Move With The Terrain</div>
+        <h1>Rave Festival Prep Guide</h1>
+        <p class="subtext">A prep guide by the Faultline crew to help you prepare for festivals—stay safe, stay aware, and have fun.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>◼ Disclaimer</h2>
+      </div>
+      <div class="section-body">
+        <div class="disclaimer">
+          Some items may be optional or more than you personally need, but they are included to help you stay prepared for different conditions and situations.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>🏔 Packing List</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid">
+          <article class="card">
+            <h3>◦ Essentials</h3>
+            <ul>
+              <li>Hydration Pack</li>
+              <li>Portable Charger</li>
+              <li>Refillable Water Bladder</li>
+              <li>Sunglasses</li>
+              <li>Bandana / Neck Gaiters / Pashmina</li>
+              <li>Mini Portable Fan or Folding Fan</li>
+              <li>Earplugs</li>
+              <li>Phone Tether or Leash</li>
+              <li>Emergency Contact Info Card (physical or lock screen)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>◦ Food, Fuel & Hydration</h3>
+            <ul>
+              <li>Candy, Gum, Jerky, Trail Mix, Protein Bars</li>
+              <li>Electrolyte Packets</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>◦ Health & Recovery</h3>
+            <ul>
+              <li>Mini First Aid Kit</li>
+              <li>Nasal Inhaler (Vicks)</li>
+              <li>Ibuprofen, Tylenol, Magnesium, Multivitamins</li>
+              <li>Blister Pads</li>
+              <li>Shoe Insoles or Compression Socks</li>
+              <li>Alcohol Wipes</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>◦ Hygiene</h3>
+            <ul>
+              <li>Body Wipes, Dry Shampoo, Deodorant</li>
+              <li>Toothbrush, Toothpaste</li>
+              <li>Laundry Bag or Trash Bag (for dirty clothes)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>◦ Clothing</h3>
+            <ul>
+              <li>Rave Outfits</li>
+              <li>Shirts</li>
+              <li>Pants or Shorts (include at least one pair of pants for cold weather)</li>
+              <li>Socks</li>
+              <li>At least one Jacket or Hoodie (for cold weather)</li>
+              <li>Compression Underwear</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>◦ Accessories</h3>
+            <ul>
+              <li>LED Accessories, Sprouts, Kandi, Glow Sticks</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>📋 Recommendations & Tips</h2>
+      </div>
+      <div class="section-body">
+        <div class="tips">
+          <div class="tip">
+            <strong>📱 Lock Screen Info</strong>
+            Set your lock screen wallpaper with your name, a friend’s number, and your primary meetup point.
+          </div>
+          <div class="tip">
+            <strong>🧭 Group Roles</strong>
+            Assign roles within your group so someone is always keeping track of timing, navigation, hydration, or check-ins.
+          </div>
+          <div class="tip">
+            <strong>🌲 Pre-Festival Routine</strong>
+            Before heading in, eat a balanced meal with protein, carbs, and fats, drink 16–32 oz of water, and take 1 electrolyte packet.
+          </div>
+          <div class="tip">
+            <strong>🌙 Post-Festival Recovery</strong>
+            After the event, consume electrolytes, fruits, yogurt, and get at least 4–6 hours of sleep.
+          </div>
+          <div class="tip">
+            <strong>💧 Hydration Timing</strong>
+            Hydrate every 20–30 minutes during the event, especially if you are walking constantly or spending time in dense crowds.
+          </div>
+          <div class="tip">
+            <strong>📍 Meetup Planning</strong>
+            Set meetup points and times ahead of time, including backup times in case messages arrive late or people get separated.
+          </div>
+          <div class="tip">
+            <strong>⏱ Grace Window</strong>
+            Allow a 5–10 minute grace period when meeting others so no one leaves too early due to delays moving through crowds.
+          </div>
+          <div class="tip">
+            <strong>🕒 Message Timestamps</strong>
+            Timestamp all messages for coordination so your group can tell whether a location update is current or delayed.
+          </div>
+          <div class="tip">
+            <strong>🍫 Fuel Consistently</strong>
+            Snack or fuel every 1–2 hours to maintain stable energy instead of waiting until you feel depleted.
+          </div>
+          <div class="tip">
+            <strong>🗺 Offline Backups</strong>
+            Screenshot all important info including tickets or QR codes, the map, set times, and meetup details.
+          </div>
+          <div class="tip">
+            <strong>🏔 Take Breaks</strong>
+            Take breaks periodically to sit, reset, cool down, and reduce the chance of burning out early.
+          </div>
+          <div class="tip">
+            <strong>🎒 Bag Positioning</strong>
+            In crowded areas, wear your bag in front to reduce the risk of theft and to keep essentials within reach.
+          </div>
+          <div class="tip">
+            <strong>🎧 Artist Priorities</strong>
+            Create a list of must-see artists so you can pace your movement and avoid wasting energy deciding in the moment.
+          </div>
+          <div class="tip">
+            <strong>🔋 Battery Conservation</strong>
+            Conserve phone battery by limiting unnecessary screen use and keeping essential information saved offline.
+          </div>
+          <div class="tip">
+            <strong>🌿 Crowd Entry Tactic</strong>
+            Enter crowds from the far left or right and move diagonally toward the center instead of pushing straight in.
+          </div>
+          <div class="tip">
+            <strong>🚪 Escape Route Awareness</strong>
+            Identify exit or escape routes when you enter a new area so you are not stuck if the crowd density changes.
+          </div>
+          <div class="tip">
+            <strong>⚡ Energy Management</strong>
+            Manage your energy across the full weekend and avoid going all out on the first day.
+          </div>
+          <div class="tip">
+            <strong>🫶 Socialize & Enjoy</strong>
+            Meet new people, connect with your crew, and stay open to the moment. Let loose, enjoy the music, and don’t overthink—some of the best experiences happen when you go with the flow.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Made by the Faultline Crew</p>
+  </main>
+</body>
+</html>
